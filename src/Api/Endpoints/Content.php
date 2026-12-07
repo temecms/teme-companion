@@ -10,6 +10,7 @@ namespace Teme\Companion\Api\Endpoints;
 
 use Teme\Companion\Api\Envelope;
 use Teme\Companion\Api\Paging;
+use Teme\Companion\Api\Statuses;
 use Teme\Companion\Support\Blocks;
 use Teme\Companion\Support\SeoFields;
 
@@ -22,8 +23,6 @@ final class Content
 {
     private const DEFAULT_TYPES = ['post', 'page', 'wp_block'];
 
-    private const DEFAULT_STATUSES = ['publish', 'future', 'draft', 'pending', 'private'];
-
     /**
      * @return array<string,mixed>
      */
@@ -35,7 +34,7 @@ final class Content
         $p = Paging::read($params, $rendered ? 20 : 50, $rendered ? 20 : 200);
 
         $types = $this->csv($params['types'] ?? '', self::DEFAULT_TYPES, static fn (string $t): bool => post_type_exists($t) && $t !== 'attachment' && $t !== 'revision');
-        $statuses = $this->csv($params['statuses'] ?? '', self::DEFAULT_STATUSES, static fn (string $s): bool => in_array($s, self::DEFAULT_STATUSES, true));
+        $statuses = Statuses::allowed($params['statuses'] ?? '', Statuses::registered());
         if ($types === [] || $statuses === []) {
             return Envelope::make([], $p['limit'], static fn (array $i): int => (int) $i['id']);
         }

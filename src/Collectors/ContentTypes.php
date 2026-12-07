@@ -69,7 +69,18 @@ final class ContentTypes implements Collector
             $taxonomies[$name] = $entry;
         }
 
-        return ['post_types' => $types, 'taxonomies' => $taxonomies];
+        $statuses = [];
+        foreach (get_post_stati([], 'objects') as $name => $status) {
+            $statuses[$name] = [
+                'label' => (string) $status->label,
+                'internal' => (bool) $status->internal,
+                'public' => (bool) $status->public,
+                'protected' => (bool) $status->protected,
+                'private' => (bool) $status->private,
+            ];
+        }
+
+        return ['post_types' => $types, 'taxonomies' => $taxonomies, 'post_statuses' => $statuses];
     }
 
     private function depth(string $taxonomy): int
