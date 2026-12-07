@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — 2026-12-07
+
+### Added
+
+- Sends posts in any public or editorial status when Teme asks for them (for Teme 1.19.2 and later): a status an editorial plugin registers, such as "Pitch" or "Assigned", is answered by the `content` route when Teme names it. WordPress's own bookkeeping statuses, trash, WooCommerce's order statuses and statuses registered as internal are never sent. With no statuses asked for, the route answers the same five as before.
+- The site report lists every registered post status with its label, so Teme's import plan can name them.
+
 ## 0.3.0 — 2026-11-21
 
 ### Added
